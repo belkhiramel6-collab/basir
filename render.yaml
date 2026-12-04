@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: basir
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: BASIR_USE_SSL
+        value: "0"
+      # Free plan has 512 MB RAM: use the lite engine (people only), or upgrade the plan and remove these two lines.
+      - key: BASIR_ENGINE
+        value: basic

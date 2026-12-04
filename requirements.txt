@@ -1,0 +1,7 @@
+flask>=3.0
+gunicorn>=21.2
+numpy>=1.26
+opencv-python-headless>=4.9
+ultralytics>=8.2
+gTTS>=2.5
+cryptography>=42.0

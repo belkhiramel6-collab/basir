@@ -1,0 +1,7 @@
+# Low-memory install (no torch/ultralytics). Use with BASIR_ENGINE=basic (detects people only).
+flask>=3.0
+gunicorn>=21.2
+numpy>=1.26
+opencv-python-headless>=4.9
+gTTS>=2.5
+cryptography>=42.0
