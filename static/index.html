@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>BASIR · بصير</title>
+<style>
+:root{--bg:#070b18;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--fg:#f4f7ff;--mut:#a9b8d8;--acc:#ffd23f;--acc2:#ff9f45;--ok:#37d67a;--bad:#ff5d6c}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh;
+padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 24px);position:relative;overflow-x:hidden;
+background:radial-gradient(1200px 700px at 85% -10%,#1b2f6b 0%,transparent 60%),radial-gradient(900px 600px at -10% 40%,#4a1f6e 0%,transparent 55%),
+radial-gradient(900px 600px at 70% 110%,#0f5a64 0%,transparent 55%),linear-gradient(180deg,#0a1024,#070b18)}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.28;pointer-events:none;animation:drift 22s ease-in-out infinite alternate}
+body::before{background:#ffb347;top:-30vmax;inset-inline-start:-25vmax}
+body::after{background:#3ea6ff;bottom:-32vmax;inset-inline-end:-25vmax;animation-delay:-11s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0 12px;gap:10px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 0 12px #ffd23f88)}
+h1{margin:0;font-size:1.8rem;letter-spacing:.5px;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+p.tag{margin:2px 0 0;color:var(--mut);font-size:.92rem}
+button{font:inherit;font-weight:700;border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--card);color:var(--fg);min-height:58px;
+backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .12s,box-shadow .2s}
+button:active{transform:scale(.97)}
+button.main{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1a1204;font-size:1.25rem;width:100%;border:0;box-shadow:0 10px 30px #ff9f4540}
+button.main.on{background:linear-gradient(135deg,#ff5d6c,#d93b57);color:#fff;box-shadow:0 10px 30px #ff5d6c40}
+button.on{outline:3px solid var(--ok);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.cam{position:relative;border-radius:24px;overflow:hidden;background:#000;aspect-ratio:4/3;border:1px solid var(--line);box-shadow:0 18px 50px #0008}
+video{width:100%;height:100%;object-fit:cover}
+#camTag{position:absolute;top:10px;inset-inline-start:10px;background:#000a;backdrop-filter:blur(6px);padding:5px 12px;border-radius:12px;font-size:.85rem}
+#status{margin:14px 0;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);min-height:52px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.seg{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin:12px 0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.seg h2{margin:0 0 8px;font-size:1.02rem;color:var(--acc)}
+.seg li{margin:6px 0;line-height:1.6}.seg li.crit{color:#ff8a94;font-weight:700}
+ul{margin:0;padding-inline-start:22px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9f45"/></linearGradient></defs>
+    <path d="M4 32C13 17 24 10 32 10s19 7 28 22C51 47 40 54 32 54S13 47 4 32z" fill="none" stroke="url(#g)" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="32" cy="32" r="10" fill="url(#g)"/><circle cx="35" cy="29" r="3.2" fill="#0a1024"/></svg>
+    <div><h1 id="title" data-i="title"></h1><p class="tag" data-i="tagline"></p></div>
+  </div>
+  <button id="btnLang" aria-label="language"></button>
+</header>
+<div class="cam"><video id="video" playsinline muted autoplay></video><span id="camTag"></span></div>
+<div id="status" role="status" aria-live="polite"></div>
+<button id="btnStart" class="main"></button>
+<div class="row">
+  <button id="btnRepeat" data-i="repeat"></button>
+  <button id="btnMic"></button>
+</div>
+<section id="results" aria-live="polite"></section>
+<audio id="ttsAudio" playsinline></audio>
+<script src="/static/app.js"></script>
+</body>
+</html>
